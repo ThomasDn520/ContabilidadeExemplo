@@ -8,7 +8,7 @@ import partnerPedroImg from '../assets/partner-pedro.png';
  * 1. Altere `isPreviewMode` para `false`.
  * 2. Preencha `whatsappNumber` (apenas dígitos com DDI 55, ex.: '5511999999999').
  * 3. Preencha `instagramUrl` e `instagramHandle` reais.
- * 4. Substitua os textos de `about`, `partners`, `services` e `institutional`.
+ * 4. Substitua os textos de `about`, `services` e `contact`.
  * 5. Troque `partnerMavioImg` e `partnerPedroImg` pelas fotos reais dos sócios.
  */
 export const siteContent = {
@@ -21,14 +21,11 @@ export const siteContent = {
   contact: {
     isPreviewMode: true,
     whatsappNumber: '5500000000000',
-    whatsappDisplay: '(00) 90000-0000 (exemplo)',
     defaultWhatsappMessage:
-      'Olá! Vim pelo site do MP Escritório de Contabilidade e gostaria de conversar com um especialista.',
+      'Olá! Vim pelo site do MP Escritório de Contabilidade e gostaria de conversar com a equipe.',
     instagramHandle: '@mp.contabilidade (exemplo)',
     instagramUrl: 'https://instagram.com/',
-    serviceHours: 'Segunda a Sexta, das 8h30 às 18h (exemplo)',
-    coverage: 'Atendimento para empresas de todos os portes e pessoas físicas — Digital e Presencial (exemplo)',
-    location: 'Cidade / UF — Endereço de exemplo para aprovação',
+    location: 'Cidade / UF — Localidade de exemplo',
     crc: 'CRC-UF 000000/O-0 (exemplo)',
   },
 
@@ -40,7 +37,9 @@ export const siteContent = {
   ],
 
   hero: {
-    title: 'Clareza contábil e segurança fiscal para empresas e pessoas físicas.',
+    titlePrefix: 'Clareza contábil e ',
+    titleHighlight: 'segurança fiscal',
+    titleSuffix: ' para empresas e pessoas físicas.',
     subtitle:
       'O MP Escritório de Contabilidade acompanha o seu patrimônio e o seu negócio em todas as etapas — da regularidade de pessoa física à gestão completa de empresas em qualquer porte ou regime tributário.',
     primaryCta: 'Falar pelo WhatsApp',
@@ -53,7 +52,9 @@ export const siteContent = {
   },
 
   whyHire: {
-    title: 'Por que contratar um escritório de contabilidade?',
+    titlePrefix: 'Por que contratar um ',
+    titleHighlight: 'escritório de contabilidade',
+    titleSuffix: '?',
     lead:
       'Contar com acompanhamento técnico contínuo evita escolhas tributárias caras, protege contra autuações e transforma obrigações fiscais em decisões seguras.',
     pillars: [
@@ -99,24 +100,16 @@ export const siteContent = {
       {
         id: 'mavio',
         name: 'Mavio',
-        role: 'Sócio-Fundador · Contador (exemplo)',
-        registry: 'CRC 000000/O-0 (exemplo)',
-        accent: 'gold',
         photo: partnerMavioImg,
         photoPlaceholderLabel: 'Foto do sócio',
-        bioTitle: 'História do Mavio',
-        bio: 'Texto de exemplo — História do Mavio: espaço reservado para apresentar a formação, a trajetória profissional, as áreas de especialidade contábil e a visão de atendimento do sócio Mavio.',
+        bio: 'História do Mavio — texto de exemplo reservado para apresentar a trajetória profissional, a experiência no atendimento a empresas e pessoas físicas e a visão consultiva do sócio Mavio.',
       },
       {
         id: 'pedro',
         name: 'Pedro',
-        role: 'Sócio-Fundador · Contador (exemplo)',
-        registry: 'CRC 000000/O-0 (exemplo)',
-        accent: 'silver',
         photo: partnerPedroImg,
         photoPlaceholderLabel: 'Foto do sócio',
-        bioTitle: 'História do Pedro',
-        bio: 'Texto de exemplo — História do Pedro: espaço reservado para apresentar a formação, a experiência prática com empresas e pessoas físicas e a atuação consultiva do sócio Pedro.',
+        bio: 'História do Pedro — texto de exemplo reservado para apresentar a trajetória profissional, a dedicação à conformidade contábil e fiscal e a atuação próxima do sócio Pedro.',
       },
     ],
   },
@@ -168,9 +161,9 @@ export const siteContent = {
   contactSection: {
     title: 'Entre em contato',
     description:
-      'Converse diretamente com o nosso escritório pelo WhatsApp para tirar dúvidas, apresentar o momento da sua empresa ou solicitar acompanhamento para pessoa física. Acompanhe também nossas atualizações no Instagram.',
+      'Converse diretamente com o MP Escritório de Contabilidade pelo WhatsApp para tirar dúvidas, apresentar o momento da sua empresa ou solicitar atendimento para pessoa física. Acompanhe também nosso perfil oficial no Instagram.',
     whatsappButtonLabel: 'Iniciar conversa no WhatsApp',
-    instagramButtonLabel: 'Seguir no Instagram',
+    instagramButtonLabel: 'Acessar Instagram oficial',
   },
 };
 

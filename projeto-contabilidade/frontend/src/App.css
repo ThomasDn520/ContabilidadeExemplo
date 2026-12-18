@@ -42,6 +42,10 @@ h3 {
   line-height: 1.28;
 }
 
+.gold-keyword {
+  color: var(--gold-main);
+}
+
 p {
   text-wrap: pretty;
 }
@@ -60,7 +64,7 @@ p {
   margin-inline: 0 auto;
 }
 
-/* Botões */
+/* Botões e Links de Ação */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -97,6 +101,7 @@ p {
 .btn-gold:hover {
   background-color: var(--gold-soft);
   border-color: var(--gold-soft);
+  color: var(--ink-on-gold);
   transform: translateY(-1px);
   box-shadow: 0 14px 30px -10px rgba(212, 175, 55, 0.58);
 }
@@ -141,34 +146,42 @@ p {
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
   text-decoration: none;
 }
 
-.brand-monogram {
-  width: 46px;
+.brand-monogram-svg {
+  width: 42px;
   height: auto;
-  object-fit: contain;
+  flex-shrink: 0;
 }
 
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
+.brand-title-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  line-height: 1.2;
 }
 
 .brand-short {
   font-family: var(--font-serif);
-  font-size: 1.12rem;
+  font-size: 1.14rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--white-crisp);
 }
 
+.brand-pipe {
+  color: var(--gold-main);
+  font-weight: 400;
+  opacity: 0.85;
+}
+
 .brand-category {
-  font-size: 0.76rem;
-  color: var(--silver-main);
-  letter-spacing: 0.03em;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--silver-bright);
+  letter-spacing: 0.01em;
 }
 
 .desktop-nav {
@@ -464,7 +477,7 @@ p {
 }
 
 /* ==========================================================================
-   SEÇÃO 2: QUEM SOMOS (HISTÓRIA DO ESCRITÓRIO + MAVIO E PEDRO)
+   SEÇÃO 2: QUEM SOMOS (O ESCRITÓRIO, MAVIO E PEDRO)
    ========================================================================== */
 .office-story-panel {
   background-color: var(--bg-surface);
@@ -499,16 +512,8 @@ p {
   padding: 1.65rem;
   border-radius: 8px;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-silver);
-  align-items: start;
-}
-
-.partner-plate-gold {
-  border-color: rgba(212, 175, 55, 0.28);
-}
-
-.partner-plate-silver {
-  border-color: rgba(196, 201, 212, 0.26);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  align-items: center;
 }
 
 .partner-portrait-frame {
@@ -552,40 +557,18 @@ p {
 .partner-details {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
-  padding-top: 0.25rem;
+  gap: 0.85rem;
 }
 
-.partner-header h3 {
-  font-size: 1.65rem;
-  margin-bottom: 0.2rem;
+.partner-details h3 {
+  font-size: 1.7rem;
+  color: var(--white-crisp);
 }
 
-.partner-role {
-  color: var(--gold-soft);
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-.partner-registry {
-  color: var(--silver-muted);
-  font-size: 0.82rem;
-  margin-top: 0.15rem;
-}
-
-.partner-bio {
-  padding-top: 1rem;
+.partner-bio-text {
+  padding-top: 0.85rem;
   border-top: 1px solid var(--border-silver);
-}
-
-.partner-bio h4 {
-  font-size: 1.05rem;
-  color: var(--silver-bright);
-  margin-bottom: 0.45rem;
-}
-
-.partner-bio p {
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   color: var(--silver-main);
 }
 
@@ -648,21 +631,18 @@ p {
   border-top: 1px solid var(--border-silver);
 }
 
-.service-cta-btn {
+.service-cta-link {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  background: none;
-  border: none;
-  padding: 0;
+  text-decoration: none;
   color: var(--gold-soft);
   font-size: 0.93rem;
   font-weight: 600;
-  cursor: pointer;
   transition: color 0.22s ease;
 }
 
-.service-cta-btn:hover {
+.service-cta-link:hover {
   color: var(--white-pure);
 }
 
@@ -670,7 +650,7 @@ p {
   transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.service-cta-btn:hover .service-cta-arrow {
+.service-cta-link:hover .service-cta-arrow {
   transform: translate(2px, -2px);
 }
 
@@ -678,64 +658,28 @@ p {
    SEÇÃO 4: ENTRE EM CONTATO (100% WHATSAPP + INSTAGRAM)
    ========================================================================== */
 .contact-monolith {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
-  gap: clamp(2rem, 4.5vw, 3.75rem);
-  padding: clamp(2rem, 4.5vw, 3.5rem);
+  max-width: 820px;
+  margin-inline: auto;
+  text-align: center;
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.75rem, 4vw, 3.5rem);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-gold);
   border-radius: 10px;
   box-shadow: var(--shadow-soft);
-  align-items: center;
 }
 
 .contact-description {
   color: var(--silver-main);
   font-size: 1.05rem;
-  max-width: 56ch;
-  margin-bottom: 2rem;
+  max-width: 58ch;
+  margin: 0 auto 2.1rem;
 }
 
 .contact-channels {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
-}
-
-.contact-details-panel {
-  background-color: var(--bg-obsidian);
-  border: 1px solid var(--border-silver);
-  border-radius: 8px;
-  padding: 1.65rem;
-}
-
-.contact-dl {
-  display: flex;
-  flex-direction: column;
-  gap: 1.05rem;
-}
-
-.contact-dl-item {
-  padding-bottom: 0.95rem;
-  border-bottom: 1px solid var(--border-silver);
-}
-
-.contact-dl-item:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.contact-dl dt {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--gold-soft);
-  letter-spacing: 0.03em;
-  margin-bottom: 0.2rem;
-}
-
-.contact-dl dd {
-  font-size: 0.92rem;
-  color: var(--silver-bright);
 }
 
 /* ==========================================================================
@@ -808,7 +752,7 @@ p {
   gap: 0.75rem;
 }
 
-.footer-channel-btn {
+.footer-channel-link {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -819,13 +763,13 @@ p {
   color: var(--silver-bright);
   font-size: 0.88rem;
   font-weight: 500;
-  cursor: pointer;
+  text-decoration: none;
   transition:
     border-color 0.22s ease,
     color 0.22s ease;
 }
 
-.footer-channel-btn:hover {
+.footer-channel-link:hover {
   border-color: var(--gold-main);
   color: var(--white-pure);
 }
@@ -856,7 +800,7 @@ p {
   box-shadow: var(--shadow-soft);
   font-size: 0.88rem;
   font-weight: 600;
-  cursor: pointer;
+  text-decoration: none;
   transition:
     background-color 0.25s ease,
     color 0.25s ease,
@@ -986,6 +930,10 @@ p {
   margin-bottom: 0.5rem;
 }
 
+.modal-context-tag:last-child {
+  margin-bottom: 0;
+}
+
 .modal-context-tag strong {
   color: var(--silver-bright);
 }
@@ -1017,8 +965,7 @@ p {
   }
 
   .hero-grid,
-  .why-layout,
-  .contact-monolith {
+  .why-layout {
     grid-template-columns: 1fr;
   }
 
@@ -1032,6 +979,10 @@ p {
 }
 
 @media (max-width: 768px) {
+  .brand-category {
+    font-size: 0.78rem;
+  }
+
   .header-cta span {
     display: none;
   }
@@ -1068,6 +1019,11 @@ p {
 @media (max-width: 480px) {
   .container {
     width: min(100% - 1.75rem, var(--container-max));
+  }
+
+  .brand-pipe,
+  .brand-category {
+    display: none;
   }
 
   .hero-actions,

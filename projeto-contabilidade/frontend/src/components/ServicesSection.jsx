@@ -1,7 +1,7 @@
 import dividerImg from '../assets/logo-mp-divider.png';
 import { ArrowUpRightIcon, DiamondMark, WhatsAppIcon } from './Icons';
 
-export function ServicesSection({ services, onOpenWhatsApp }) {
+export function ServicesSection({ services, channels }) {
   return (
     <section id="servicos" className="section section-surface">
       <div className="container">
@@ -17,35 +17,33 @@ export function ServicesSection({ services, onOpenWhatsApp }) {
         </div>
 
         <div className="services-matrix">
-          {services.items.map((service) => (
-            <article key={service.id} className="service-box">
-              <div className="service-box-top">
-                <div className="service-meta">
-                  <DiamondMark className="service-diamond" />
-                  <span>{service.audienceTag}</span>
-                </div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </div>
+          {services.items.map((service) => {
+            const linkProps = channels.getWhatsAppLinkProps({
+              message: service.whatsappMessage,
+              contextLabel: service.title,
+            });
 
-              <div className="service-box-footer">
-                <button
-                  type="button"
-                  className="service-cta-btn"
-                  onClick={() =>
-                    onOpenWhatsApp({
-                      message: service.whatsappMessage,
-                      contextLabel: service.title,
-                    })
-                  }
-                >
-                  <WhatsAppIcon className="service-cta-icon" />
-                  <span>Falar sobre este serviço</span>
-                  <ArrowUpRightIcon className="service-cta-arrow" />
-                </button>
-              </div>
-            </article>
-          ))}
+            return (
+              <article key={service.id} className="service-box">
+                <div className="service-box-top">
+                  <div className="service-meta">
+                    <DiamondMark className="service-diamond" />
+                    <span>{service.audienceTag}</span>
+                  </div>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </div>
+
+                <div className="service-box-footer">
+                  <a {...linkProps} className="service-cta-link">
+                    <WhatsAppIcon className="service-cta-icon" />
+                    <span>Falar sobre este serviço</span>
+                    <ArrowUpRightIcon className="service-cta-arrow" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

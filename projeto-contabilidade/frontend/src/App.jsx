@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import './App.css';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
@@ -14,41 +14,49 @@ import { buildWhatsAppUrl, siteContent } from './data/siteContent';
 export default function App() {
   const [modalState, setModalState] = useState(null);
 
-  const handleOpenWhatsApp = useCallback((options = {}) => {
-    const finalMessage =
-      options.message || siteContent.contact.defaultWhatsappMessage;
-
-    if (siteContent.contact.isPreviewMode) {
-      setModalState({
-        channel: 'whatsapp',
-        message: finalMessage,
-        contextLabel: options.contextLabel || null,
-      });
-      return;
-    }
-
-    const url = buildWhatsAppUrl(
-      siteContent.contact.whatsappNumber,
-      finalMessage
-    );
-    window.open(url, '_blank', 'noopener,noreferrer');
-  }, []);
-
-  const handleOpenInstagram = useCallback(() => {
-    if (siteContent.contact.isPreviewMode) {
-      setModalState({ channel: 'instagram' });
-      return;
-    }
-
-    window.open(
-      siteContent.contact.instagramUrl,
-      '_blank',
-      'noopener,noreferrer'
-    );
-  }, []);
-
   const handleCloseModal = useCallback(() => {
     setModalState(null);
+  }, []);
+
+  const channels = useMemo(() => {
+    const { contact } = siteContent;
+
+    return {
+      contact,
+      getWhatsAppLinkProps({ message, contextLabel } = {}) {
+        const finalMessage = message || contact.defaultWhatsappMessage;
+        const href = buildWhatsAppUrl(contact.whatsappNumber, finalMessage);
+
+        return {
+          href,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          onClick(event) {
+            if (contact.isPreviewMode) {
+              event.preventDefault();
+              setModalState({
+                channel: 'whatsapp',
+                message: finalMessage,
+                contextLabel: contextLabel || null,
+              });
+            }
+          },
+        };
+      },
+      getInstagramLinkProps() {
+        return {
+          href: contact.instagramUrl,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          onClick(event) {
+            if (contact.isPreviewMode) {
+              event.preventDefault();
+              setModalState({ channel: 'instagram' });
+            }
+          },
+        };
+      },
+    };
   }, []);
 
   return (
@@ -56,34 +64,30 @@ export default function App() {
       <Header
         brand={siteContent.brand}
         navigation={siteContent.navigation}
-        onOpenWhatsApp={handleOpenWhatsApp}
+        channels={channels}
       />
 
       <main>
-        <Hero hero={siteContent.hero} onOpenWhatsApp={handleOpenWhatsApp} />
+        <Hero hero={siteContent.hero} channels={channels} />
         <WhyHireSection whyHire={siteContent.whyHire} />
         <AboutSection about={siteContent.about} />
         <ServicesSection
           services={siteContent.services}
-          onOpenWhatsApp={handleOpenWhatsApp}
+          channels={channels}
         />
         <ContactSection
           contactSection={siteContent.contactSection}
-          contact={siteContent.contact}
-          onOpenWhatsApp={handleOpenWhatsApp}
-          onOpenInstagram={handleOpenInstagram}
+          channels={channels}
         />
       </main>
 
       <Footer
         brand={siteContent.brand}
         navigation={siteContent.navigation}
-        contact={siteContent.contact}
-        onOpenWhatsApp={handleOpenWhatsApp}
-        onOpenInstagram={handleOpenInstagram}
+        channels={channels}
       />
 
-      <WhatsAppFloat onOpenWhatsApp={handleOpenWhatsApp} />
+      <WhatsAppFloat channels={channels} />
 
       <PreviewNoticeModal
         modalState={modalState}

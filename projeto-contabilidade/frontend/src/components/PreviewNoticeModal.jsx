@@ -1,26 +1,56 @@
 import { useEffect, useRef } from 'react';
 import monogramImg from '../assets/logo-mp-monogram.png';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 import { CloseIcon, InstagramIcon, WhatsAppIcon } from './Icons';
+
+const CHANNEL_MODAL_CONFIG = {
+  whatsapp: {
+    Icon: WhatsAppIcon,
+    title: 'Redirecionamento para o WhatsApp Oficial',
+    explanation:
+      'Na versão final publicada com os dados reais do escritório, este link abrirá imediatamente a conversa no WhatsApp com a mensagem abaixo já preenchida:',
+    renderDetail: (modalState) => (
+      <>
+        {modalState.contextLabel && (
+          <p className="modal-context-tag">
+            Origem do clique: <strong>{modalState.contextLabel}</strong>
+          </p>
+        )}
+        <blockquote className="modal-message-quote">
+          “{modalState.message}”
+        </blockquote>
+      </>
+    ),
+  },
+  instagram: {
+    Icon: InstagramIcon,
+    title: 'Redirecionamento para o Instagram Oficial',
+    explanation:
+      'Na versão final publicada com os dados reais do escritório, este link abrirá diretamente o perfil oficial do MP Escritório de Contabilidade no Instagram.',
+    renderDetail: (_modalState, contact) => (
+      <p className="modal-context-tag">
+        Perfil configurado atualmente: <strong>{contact.instagramHandle}</strong>
+      </p>
+    ),
+  },
+};
 
 export function PreviewNoticeModal({ modalState, contact, onClose }) {
   const closeBtnRef = useRef(null);
 
-  useEffect(() => {
-    if (!modalState) return undefined;
-    closeBtnRef.current?.focus();
+  useEscapeKey(Boolean(modalState), onClose);
 
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [modalState, onClose]);
+  useEffect(() => {
+    if (modalState) {
+      closeBtnRef.current?.focus();
+    }
+  }, [modalState]);
 
   if (!modalState) return null;
 
-  const isWhatsApp = modalState.channel === 'whatsapp';
+  const config =
+    CHANNEL_MODAL_CONFIG[modalState.channel] || CHANNEL_MODAL_CONFIG.whatsapp;
+  const ChannelIcon = config.Icon;
 
   return (
     <div
@@ -56,38 +86,15 @@ export function PreviewNoticeModal({ modalState, contact, onClose }) {
 
         <div className="modal-content">
           <div className="modal-channel-indicator">
-            {isWhatsApp ? <WhatsAppIcon /> : <InstagramIcon />}
-            <h3 id="preview-modal-title">
-              {isWhatsApp
-                ? 'Redirecionamento para o WhatsApp Oficial'
-                : 'Redirecionamento para o Instagram Oficial'}
-            </h3>
+            <ChannelIcon />
+            <h3 id="preview-modal-title">{config.title}</h3>
           </div>
 
-          <p className="modal-explanation">
-            {isWhatsApp
-              ? 'Na versão final publicada com os dados reais do escritório, este botão abrirá imediatamente a conversa no WhatsApp com a mensagem abaixo já preenchida:'
-              : 'Na versão final publicada com os dados reais do escritório, este link abrirá diretamente o perfil oficial do MP Escritório de Contabilidade no Instagram.'}
-          </p>
+          <p className="modal-explanation">{config.explanation}</p>
 
-          {isWhatsApp ? (
-            <div className="modal-preview-box">
-              {modalState.contextLabel && (
-                <p className="modal-context-tag">
-                  Origem do clique: <strong>{modalState.contextLabel}</strong>
-                </p>
-              )}
-              <blockquote className="modal-message-quote">
-                “{modalState.message}”
-              </blockquote>
-            </div>
-          ) : (
-            <div className="modal-preview-box">
-              <p className="modal-context-tag">
-                Perfil configurado atualmente: <strong>{contact.instagramHandle}</strong>
-              </p>
-            </div>
-          )}
+          <div className="modal-preview-box">
+            {config.renderDetail(modalState, contact)}
+          </div>
         </div>
 
         <div className="modal-footer">

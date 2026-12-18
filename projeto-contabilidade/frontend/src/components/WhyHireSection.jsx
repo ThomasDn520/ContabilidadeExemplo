@@ -6,7 +6,11 @@ export function WhyHireSection({ whyHire }) {
     <section id="por-que-contratar" className="section section-surface">
       <div className="container why-layout">
         <div className="why-intro">
-          <h2>{whyHire.title}</h2>
+          <h2>
+            {whyHire.titlePrefix}
+            <span className="gold-keyword">{whyHire.titleHighlight}</span>
+            {whyHire.titleSuffix}
+          </h2>
           <img
             src={dividerImg}
             alt=""

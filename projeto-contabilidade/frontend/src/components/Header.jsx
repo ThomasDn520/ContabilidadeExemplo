@@ -1,38 +1,34 @@
-import { useEffect, useState } from 'react';
-import monogramImg from '../assets/logo-mp-monogram.png';
-import { CloseIcon, MenuIcon, WhatsAppIcon } from './Icons';
+import { useCallback, useState } from 'react';
+import { useEscapeKey } from '../hooks/useEscapeKey';
+import { CloseIcon, MenuIcon, MpMonogramSvg, WhatsAppIcon } from './Icons';
 
-export function Header({ brand, navigation, onOpenWhatsApp }) {
+export function Header({ brand, navigation, channels }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  useEffect(() => {
-    if (!menuOpen) return undefined;
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [menuOpen]);
-
-  const handleNavClick = () => {
+  const closeMenu = useCallback(() => {
     setMenuOpen(false);
-  };
+  }, []);
+
+  useEscapeKey(menuOpen, closeMenu);
+
+  const headerWhatsAppProps = channels.getWhatsAppLinkProps({
+    contextLabel: 'Cabeçalho',
+  });
+
+  const mobileWhatsAppProps = channels.getWhatsAppLinkProps({
+    contextLabel: 'Menu Móvel',
+  });
 
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a href="#inicio" className="brand-lockup" onClick={handleNavClick}>
-          <img
-            src={monogramImg}
-            alt="Monograma MP"
-            className="brand-monogram"
-            width="44"
-            height="28"
-          />
-          <span className="brand-text">
+        <a href="#inicio" className="brand-lockup" onClick={closeMenu}>
+          <MpMonogramSvg className="brand-monogram-svg" />
+          <span className="brand-title-inline">
             <strong className="brand-short">{brand.shortName}</strong>
+            <span className="brand-pipe" aria-hidden="true">
+              |
+            </span>
             <span className="brand-category">{brand.categoryName}</span>
           </span>
         </a>
@@ -46,21 +42,23 @@ export function Header({ brand, navigation, onOpenWhatsApp }) {
         </nav>
 
         <div className="header-actions">
-          <button
-            type="button"
+          <a
+            {...headerWhatsAppProps}
             className="btn btn-gold btn-compact header-cta"
-            onClick={() => onOpenWhatsApp()}
+            aria-label="Falar pelo WhatsApp"
           >
             <WhatsAppIcon />
             <span>WhatsApp</span>
-          </button>
+          </a>
 
           <button
             type="button"
             className="mobile-menu-toggle"
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            aria-label={menuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
+            aria-label={
+              menuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'
+            }
             onClick={() => setMenuOpen((prev) => !prev)}
           >
             {menuOpen ? <CloseIcon /> : <MenuIcon />}
@@ -76,22 +74,22 @@ export function Header({ brand, navigation, onOpenWhatsApp }) {
                 key={item.href}
                 href={item.href}
                 className="mobile-nav-link"
-                onClick={handleNavClick}
+                onClick={closeMenu}
               >
                 {item.label}
               </a>
             ))}
-            <button
-              type="button"
+            <a
+              {...mobileWhatsAppProps}
               className="btn btn-gold mobile-drawer-cta"
-              onClick={() => {
-                setMenuOpen(false);
-                onOpenWhatsApp();
+              onClick={(event) => {
+                closeMenu();
+                mobileWhatsAppProps.onClick(event);
               }}
             >
               <WhatsAppIcon />
               <span>Falar pelo WhatsApp</span>
-            </button>
+            </a>
           </nav>
         </div>
       )}

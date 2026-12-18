@@ -1,3 +1,29 @@
+export function MpMonogramSvg({ className = '' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 76 48"
+      width="44"
+      height="28"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* M em dourado inspirado na LOGOMP.jpg */}
+      <path
+        d="M6 42V7H13.4L27.2 30.2L41 7H47.6L28 39.8L25.4 35.6L13.2 15.2V42H6Z"
+        fill="#D4AF37"
+      />
+      {/* Traço diagonal prateado entre M e P */}
+      <path d="M31.6 43.2L43.2 24.4L34.6 43.2H31.6Z" fill="#C4C9D4" />
+      {/* P em prateado inspirado na LOGOMP.jpg */}
+      <path
+        d="M42.8 42V22.4L48.6 13C50.4 12.7 52.3 12.6 54.2 12.6C63 12.6 68.6 17.3 68.6 24.8C68.6 32.5 62.7 37.3 53.6 37.3H49.6V42H42.8ZM49.6 31.6H53.3C58.6 31.6 61.6 29 61.6 24.8C61.6 20.6 58.6 18.2 53.5 18.2H51.8L49.6 21.8V31.6Z"
+        fill="#D5D9E2"
+      />
+    </svg>
+  );
+}
+
 export function WhatsAppIcon({ className = '' }) {
   return (
     <svg

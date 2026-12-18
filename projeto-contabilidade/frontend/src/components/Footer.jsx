@@ -1,14 +1,12 @@
 import monogramImg from '../assets/logo-mp-monogram.png';
 import { InstagramIcon, WhatsAppIcon } from './Icons';
 
-export function Footer({
-  brand,
-  navigation,
-  contact,
-  onOpenWhatsApp,
-  onOpenInstagram,
-}) {
+export function Footer({ brand, navigation, channels }) {
   const currentYear = new Date().getFullYear();
+  const whatsAppProps = channels.getWhatsAppLinkProps({
+    contextLabel: 'Rodapé',
+  });
+  const instagramProps = channels.getInstagramLinkProps();
 
   return (
     <footer className="site-footer">
@@ -24,11 +22,12 @@ export function Footer({
             />
             <div>
               <strong className="footer-brand-title">{brand.fullName}</strong>
-              <p className="footer-crc">{contact.crc}</p>
+              <p className="footer-crc">{channels.contact.crc}</p>
             </div>
           </div>
           <p className="footer-summary">
-            Atendimento contábil e fiscal para empresas de todos os portes e pessoas físicas.
+            Atendimento contábil e fiscal para empresas de todos os portes e
+            pessoas físicas.
           </p>
         </div>
 
@@ -41,22 +40,14 @@ export function Footer({
         </nav>
 
         <div className="footer-social">
-          <button
-            type="button"
-            className="footer-channel-btn"
-            onClick={() => onOpenWhatsApp()}
-          >
+          <a {...whatsAppProps} className="footer-channel-link">
             <WhatsAppIcon />
             <span>WhatsApp</span>
-          </button>
-          <button
-            type="button"
-            className="footer-channel-btn"
-            onClick={onOpenInstagram}
-          >
+          </a>
+          <a {...instagramProps} className="footer-channel-link">
             <InstagramIcon />
             <span>Instagram</span>
-          </button>
+          </a>
         </div>
       </div>
 
@@ -64,7 +55,7 @@ export function Footer({
         <p>
           &copy; {currentYear} {brand.fullName}. Todos os direitos reservados.
         </p>
-        <p className="footer-location">{contact.location}</p>
+        <p className="footer-location">{channels.contact.location}</p>
       </div>
     </footer>
   );

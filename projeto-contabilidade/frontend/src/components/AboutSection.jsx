@@ -26,10 +26,7 @@ export function AboutSection({ about }) {
 
         <div className="partners-grid">
           {about.partners.map((partner) => (
-            <article
-              key={partner.id}
-              className={`partner-plate partner-plate-${partner.accent}`}
-            >
+            <article key={partner.id} className="partner-plate">
               <div className="partner-portrait-frame">
                 <img
                   src={partner.photo}
@@ -46,16 +43,8 @@ export function AboutSection({ about }) {
               </div>
 
               <div className="partner-details">
-                <header className="partner-header">
-                  <h3>{partner.name}</h3>
-                  <p className="partner-role">{partner.role}</p>
-                  <p className="partner-registry">{partner.registry}</p>
-                </header>
-
-                <div className="partner-bio">
-                  <h4>{partner.bioTitle}</h4>
-                  <p>{partner.bio}</p>
-                </div>
+                <h3>{partner.name}</h3>
+                <p className="partner-bio-text">{partner.bio}</p>
               </div>
             </article>
           ))}
